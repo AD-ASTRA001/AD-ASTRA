@@ -401,12 +401,26 @@ table tr:hover td:first-child{box-shadow:inset 2px 0 0 var(--teal)}
 .dossier-index-grid a small{display:block;font-family:Consolas,monospace;font-size:.62rem;color:var(--rust);letter-spacing:.1em;margin-top:2px}
 
 /* footer */
-footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--line);text-align:center;font-family:Consolas,monospace;font-size:.78rem;color:var(--muted);letter-spacing:.1em}
-footer .teal{color:var(--teal)}
+/* site-wide background board & centered footer */
+.site-backdrop{position:fixed;inset:0;z-index:-1;pointer-events:none;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:20px}
+.site-backdrop .bwm{text-align:center;opacity:.06;user-select:none;transform:translateY(-4vh)}
+.site-backdrop .b1{font-family:Consolas,monospace;font-size:clamp(2rem,6.5vw,6rem);font-weight:700;letter-spacing:.22em;color:var(--teal);white-space:nowrap}
+.site-backdrop .b2{font-family:"Segoe UI","Microsoft YaHei",sans-serif;font-size:clamp(.72rem,1.3vw,1.15rem);letter-spacing:.28em;color:var(--silver);margin-top:16px}
+.site-backdrop .b3{font-family:Consolas,monospace;font-size:clamp(.7rem,1vw,1rem);letter-spacing:.35em;color:var(--rust);margin-top:18px}
+footer{margin:48px auto 0;max-width:1280px;padding:26px 24px 44px;border-top:1px solid var(--teal-dim);text-align:center;font-family:Consolas,monospace;font-size:.78rem;color:var(--muted);letter-spacing:.1em;background:linear-gradient(180deg,rgba(78,201,189,.05),transparent)}
+footer>div:not(.signal){display:block;max-width:760px;margin:0 auto}
+footer .teal{color:var(--teal);font-size:.9rem;letter-spacing:.18em}
 @media(max-width:640px){.panel{padding:20px 16px}.hero{padding:52px 14px 40px}.wrap{padding:0 14px 60px}}
 </style>
 </head>
 <body>
+<div class="site-backdrop" aria-hidden="true">
+  <div class="bwm">
+    <div class="b1">PER ORDINEM AD ASTRA</div>
+    <div class="b2">以秩序抵达星辰 · CORIE 名录在册（A+）｜不绑定任何单一星球｜CYCLE 2251</div>
+    <div class="b3">END OF TRANSMISSION // 89.0 MHz</div>
+  </div>
+</div>
 <div class="crt" aria-hidden="true"></div>
 <div class="scan-beam" aria-hidden="true"></div>
 <div class="hud-corner tl" aria-hidden="true"></div>
@@ -928,13 +942,14 @@ footer .teal{color:var(--teal)}
       <div class="modal-body" id="modal-body"></div>
     </div>
   </div>
+
+
+</div>
   <footer>
     <div class="teal">PER ORDINEM AD ASTRA · 以秩序抵达星辰</div>
     <div>CORIE 名录在册（A+）｜不绑定任何单一星球｜CYCLE 2251</div>
     <div class="signal"><span class="dot"></span><span>END OF TRANSMISSION // 89.0 MHz</span></div>
   </footer>
-
-</div>
 <div class="hud-readout" id="hud-readout">CORIE 2251 // T+00:00:00 // XY 0000,0000</div>
 <div id="dossier-view" aria-hidden="true">
   <div class="dossier-shell">
