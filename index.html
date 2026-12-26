@@ -178,6 +178,46 @@ body.decrypted .decrypt-btn{color:var(--teal);border-color:var(--teal-dim)}
 .idcard.sealed img{filter:grayscale(1) brightness(.3) contrast(1.5)}
 .idcard .photo-wrap{position:relative}
 
+/* expanded sections */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:16px 0 20px}
+.kpi{border:1px solid var(--line);background:var(--panel2);padding:14px 16px;position:relative}
+.kpi::before{content:"";position:absolute;left:0;top:0;width:3px;height:100%;background:var(--teal-dim)}
+.kpi.rust::before{background:var(--rust)}
+.kpi .k{font-family:Consolas,monospace;font-size:.68rem;letter-spacing:.14em;color:var(--muted)}
+.kpi .v{font-family:Consolas,monospace;font-size:1.22rem;color:var(--teal);letter-spacing:.06em;margin:4px 0 2px}
+.kpi.rust .v{color:var(--rust)}
+.kpi .s{font-size:.76rem;color:var(--muted)}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px;margin:18px 0}
+.step{border:1px solid var(--line);background:var(--panel2);padding:14px 16px;position:relative}
+.step .no{font-family:Consolas,monospace;font-size:.68rem;color:var(--rust);letter-spacing:.12em}
+.step h4{margin:4px 0 6px;font-size:.96rem;color:var(--silver)}
+.step p{margin:0;font-size:.82rem;color:var(--muted);line-height:1.65}
+.step code{font-size:.76rem}
+.logterm{font-family:Consolas,monospace;font-size:.8rem;line-height:1.95;background:#06090b;border:1px solid var(--line);padding:16px 18px;overflow-x:auto;margin:14px 0}
+.logterm .ln{white-space:nowrap}
+.logterm .ts{color:var(--teal-dim)}
+.logterm .who{color:var(--ice)}
+.logterm .wipe{color:#8a3a3a}
+.lexgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:14px;margin:16px 0}
+.lex{border:1px solid var(--line);background:var(--panel2);padding:14px 16px}
+.lex .tag{font-family:Consolas,monospace;font-size:.64rem;letter-spacing:.14em;color:var(--rust);border:1px solid rgba(196,103,66,.45);padding:1px 6px;display:inline-block;margin-bottom:8px}
+.lex h4{margin:0 0 6px;font-size:.98rem;color:var(--teal)}
+.lex p{margin:0;font-size:.84rem;color:#b9c9cc;line-height:1.7}
+.qa{border:1px solid var(--line);background:rgba(255,255,255,.015);margin:10px 0}
+.qa summary{padding:11px 16px;font-family:inherit;font-size:.9rem;color:var(--silver);letter-spacing:.02em}
+.qa summary::before{content:"Q // ";color:var(--rust);font-family:Consolas,monospace;font-size:.78rem}
+.qa .det-body{padding:4px 18px 12px;color:#c2d2d5;font-size:.9rem}
+.console{background:#06090b;border:1px solid var(--line);padding:16px 18px;margin-top:14px}
+.console-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.console .prompt{font-family:Consolas,monospace;color:var(--teal);font-size:.8rem}
+.console input{flex:1;min-width:180px;background:#0d1316;border:1px solid var(--line);color:var(--silver);font-family:Consolas,monospace;font-size:.82rem;padding:8px 10px;outline:none}
+.console input:focus{border-color:var(--teal-dim)}
+.console button,.cmd-chip{font-family:Consolas,monospace;font-size:.74rem;letter-spacing:.08em;background:transparent;border:1px solid var(--teal-dim);color:var(--teal);padding:8px 12px;cursor:pointer}
+.console button:hover,.cmd-chip:hover{background:rgba(78,201,189,.12)}
+.cmd-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.cmd-chip{font-size:.68rem;padding:4px 9px;opacity:.85}
+.console-out{font-family:Consolas,monospace;font-size:.8rem;line-height:1.85;color:#b9d7d4;white-space:pre-wrap;margin-top:14px;border-top:1px solid var(--line);padding-top:12px;min-height:3.2em}
+
 /* footer */
 footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--line);text-align:center;font-family:Consolas,monospace;font-size:.78rem;color:var(--muted);letter-spacing:.1em}
 footer .teal{color:var(--teal)}
@@ -236,13 +276,19 @@ footer .teal{color:var(--teal)}
   <nav class="nav">
     <a href="#notice">更名公告</a>
     <a href="#history">公司历程</a>
+    <a href="#fragments">旧世界残片</a>
     <a href="#registry">企业名录</a>
+    <a href="#contracts">合同与风险</a>
     <a href="#tasks">任务清单</a>
+    <a href="#logistics">部署链路</a>
     <a href="#roster">人员名单</a>
     <a href="#blackdivision">黑师与教团</a>
+    <a href="#signallog">频段日志</a>
     <a href="#corereport">CORE 报告</a>
+    <a href="#comms">对外问询</a>
     <a href="#idwall">机密证件</a>
     <a href="#identity">识别标识</a>
+    <a href="#terminal">指令台</a>
   </nav>
 
   <section id="notice">
@@ -422,7 +468,8 @@ footer .teal{color:var(--teal)}
         <span class="mono" style="font-size:.76rem;color:var(--muted)">ACCESS LEVEL 7 _required_ · 部分字段已由 CORIE 权限遮蔽，抹除字段不可恢复</span>
         <button class="decrypt-btn" id="decrypt-btn" type="button">申请解密 // REQUEST ACCESS</button>
       </div>
-      <div class="legend"><span><i class="sw">████</i> 权限遮蔽 · 可申请解密</span><span><i class="sw hatch">▓▒░</i> 分级覆盖 · 悬停检视</span><span><i class="sw expunge">▓▓▓▓</i> 永久抹除 · 不可恢复</span></div><div class="det-body">
+      <div class="legend"><span><i class="sw">████</i> 权限遮蔽 · 可申请解密</span><span><i class="sw hatch">▓▒░</i> 分级覆盖 · 悬停检视</span><span><i class="sw expunge">▓▓▓▓</i> 永久抹除 · 不可恢复</span></div>
+      <details><summary>展开查看机密报告</summary><div class="det-body">
       <h3>一、摘要</h3>
       <p>2251 年，CORIE 名录新增实体 <strong>AD ASTRA（逐星集团）</strong>。注册档案显示其人员主体为前 TerraGroup 在册员工——该实体在塔科夫的灰烬中完成目标、始终存续，其名称与故土则于两百年后一并封存。该实体未申请政治身份，仅以 A+ 风险评级承接 Blue Mars 重建标段，并以「承继无名者协议」作为备案依据。</p>
       <p>CORE 评估：该实体不构成 CCS 或 PCF 的附属武装，但其行为模式与 CORIE 现有风险定价模型存在可观测偏差。</p>
@@ -496,6 +543,113 @@ footer .teal{color:var(--teal)}
     </div>
   </section>
 
+  <section id="contracts">
+    <h2>合同与风险定价｜CORIE CONTRACT TERMINAL</h2>
+    <div class="panel">
+      <div class="meta"><code>AA-CTR/2251-001</code> ｜ 价值由风险定义 ｜ 结算周期：按节点确认实时划付</div>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="k">RISK RATING</div><div class="v">A+</div><div class="s">CORIE 名录在册</div></div>
+        <div class="kpi"><div class="k">THEATER</div><div class="v">BLUE MARS</div><div class="s">PHASE I · 第一阶段</div></div>
+        <div class="kpi rust"><div class="k">PREMIUM</div><div class="v">████%</div><div class="s">标段风险溢价 · 权限遮蔽</div></div>
+        <div class="kpi"><div class="k">SETTLEMENT</div><div class="v">CR / AUTO</div><div class="s">FREEL · Renown 核验</div></div>
+      </div>
+      <table>
+        <tr><th>标段编号</th><th>作业内容</th><th>风险定价依据</th><th>状态</th></tr>
+        <tr><td><code>BM-PWR-01</code></td><td>撤离点供电恢复</td><td>交火区基础设施接入</td><td>ACTIVE</td></tr>
+        <tr><td><code>BM-COM-02</code></td><td>山地巨型卫星天线接通</td><td>非标准数据路由与长距收发</td><td>ACTIVE</td></tr>
+        <tr><td><code>BM-CATH-03</code></td><td>十层履带移动教堂修复序列</td><td>世界事件 · 战区节点通行扰动</td><td><span class="redact" data-mask="hatch" tabindex="0">ESCALATED</span></td></tr>
+        <tr><td><code>BM-REP-04</code></td><td>RepEnt 投放与回收编号管理</td><td>损耗计入成本，姓名单独归档</td><td><span class="redact" data-mask="cross" tabindex="0">AUDIT LEVEL 2</span></td></tr>
+      </table>
+      <blockquote><p>不代管、不截留、不拖薪。CORIE 节点按风险自动划付——我们连拖欠的权限都没有。</p></blockquote>
+    </div>
+  </section>
+
+  <section id="logistics">
+    <h2>部署链路｜THE ISLAND → BLUE MARS</h2>
+    <div class="panel">
+      <div class="meta"><code>AA-LOG/2251-001</code> ｜ 远程投放 · 全程可核销</div>
+      <div class="flow">
+        <div class="step"><div class="no">STEP 01</div><h4>The Island 投放</h4><p>自 <code>The Island</code> 远程生成并投放 RepEnt，不占用殖民船席位。</p></div>
+        <div class="step"><div class="no">STEP 02</div><h4>回收编号登记</h4><p>每具复制体在 CORIE 终端登记编号，损耗计入成本，姓名单独归档。</p></div>
+        <div class="step"><div class="no">STEP 03</div><h4>USOL 轨道走廊</h4><p>载具、无人机与 access items 经 <code>USOL</code> 物流走廊投送。</p></div>
+        <div class="step"><div class="no">STEP 04</div><h4>Astrocorp 远程阵列</h4><p><span class="redact" data-mask="slash" tabindex="0">Astrocorp 深空阵列</span> 维持战区通讯与节点回传。</p></div>
+        <div class="step"><div class="no">STEP 05</div><h4>供电与天线恢复</h4><p>接通撤离点供电与山地巨型卫星天线，重建可结算链路。</p></div>
+        <div class="step"><div class="no">STEP 06</div><h4>CCS 坐标报备</h4><p>向 <code>CCS</code> 报备作业坐标，带回 <code>SBS4</code> 密封流体模块。</p></div>
+      </div>
+      <p style="font-family:Consolas,monospace;font-size:.76rem;color:var(--muted);letter-spacing:.06em">ROUTE VERIFIED // 不介入 PCF 旗帜之争 · 不接清剿与护航 · <span class="expunged" data-tag="CORE" title="DATA EXPUNGED // NO RECOVERY"></span></p>
+    </div>
+  </section>
+
+  <section id="signallog">
+    <h2>Salvation 频段监听日志｜89.0 MHz INTERCEPT</h2>
+    <div class="panel">
+      <div class="meta"><code>FILE: AA-SIG/2251-89.0</code> · <code>SALVATION</code>（88.5–89.5 MHz）· 守听方：教团 / Hochmetall Security</div>
+      <div class="logterm">
+        <div class="ln"><span class="ts">[2251.041 // 03:12]</span> <span class="who">SALVATION</span> :: LOOK DEEPER INTO THE WEB CODE</div>
+        <div class="ln"><span class="ts">[2251.041 // 03:19]</span> <span class="who">REPNODE-M7</span> :: NODE LINK PENDING · <span class="who">USOL CDC</span> HANDSHAKE OK</div>
+        <div class="ln"><span class="ts">[2251.042 // 00:47]</span> <span class="who">UNKNOWN</span> :: RIGHTEOUS HARDSHIPS CONQUERED</div>
+        <div class="ln"><span class="ts">[2251.043 // 06:05]</span> <span class="who">CATHEDRAL</span> :: STRUCTURE DISPLACEMENT CONFIRMED · CCS NOTIFIED</div>
+        <div class="ln"><span class="ts">[2251.044 // 22:51]</span> <span class="who">PERSON // UNRESOLVED</span> :: <span class="wipe">▓▓▓▓▓ ░░░░ DATA EXPUNGED ░░░░ ▓▓▓▓▓</span></div>
+        <div class="ln"><span class="ts">[2251.045 // 04:00]</span> <span class="who">СОТРУДНИК №10</span> :: <span class="wipe">▓▓▓▓▓▓▓ [DATA EXPUNGED // CORE DIRECTIVE]</span></div>
+        <div class="ln"><span class="ts">[2251.046 // 11:28]</span> <span class="who">OPS_ARCHIVE</span> :: CROSS-REF <span class="redact" data-mask="hatch" tabindex="0">PALIMPEST / THE TANTRUM</span></div>
+        <div class="ln"><span class="ts">[2251.047 // --:--]</span> <span class="who">CORE</span> :: END OF INTERCEPT · NO FURTHER ARCHIVING</div>
+      </div>
+      <blockquote><p>该频段不纳入 CORIE 公共索引。第 10 项呼号仅出现一次，姓名与身份字段已依 CORE 指令永久抹除。</p></blockquote>
+    </div>
+  </section>
+
+  <section id="fragments">
+    <h2>旧世界残片｜LEXICON OF THE UNHEARD</h2>
+    <div class="panel">
+      <div class="meta"><code>AA-LEX/2251</code> ｜ 承继「无名者协议」之术语对照 · 部分条目受 CORE 限制</div>
+      <div class="lexgrid">
+        <div class="lex"><span class="tag">TARKOV · 1986</span><h4>一闪</h4><p>苏联乌拉尔地下设施事故，天空闪过无法解释的光，一块土地被整体送往月球背面。两百年后仍是 CORIE 标段争议的源头。</p></div>
+        <div class="lex"><span class="tag">TARKOV · #1156</span><h4>蓝火</h4><p>造成全城蓝闪与电磁失效的异常现象。在 2251 年被转译为 CORE 的「净化计划」与 CORIE 风险账本中的可计价项。</p></div>
+        <div class="lex"><span class="tag">TARKOV · CATALYST</span><h4>蓝冰</h4><p>掺入民用燃料销往全球的催化剂；旧世界末世教义的物质载体，现作为大气／生物合成样本的受控归档物。</p></div>
+        <div class="lex"><span class="tag">TARKOV · ARRS</span><h4>世界之眼</h4><p>记录一切行为的监测系统，2251 年以 CORIE 全域风险账本的形式重现——谁被看见，谁就被定价。</p></div>
+        <div class="lex"><span class="tag">TARKOV · NOVINSK</span><h4>Terminal 港口</h4><p>真相没能带出的尽头。城市连同全部罪证被夷为平地，没有证据，便没有人能追责。<span class="redact" data-mask="cross" tabindex="0">收网指令见附件四</span></p></div>
+        <div class="lex"><span class="tag">COR3 · ARG</span><h4>REPNODE-M7</h4><p>节点网络的未决链路，与 <code>SKY_ARC.txt</code>、<code>SBS4</code>、<code>OPS_Archive</code> 交叉引用；当前状态 <span class="redact" data-mask="slash" tabindex="0">NODE LINK PENDING</span>。</p></div>
+        <div class="lex"><span class="tag">COR3 · ARG</span><h4>PALIMPEST Group / The Tantrum</h4><p>与 <code>Salvation</code> 频段异常守听并列的失踪案档案。<span class="expunged" data-tag="CORE" title="DATA EXPUNGED // NO RECOVERY"></span></p></div>
+        <div class="lex"><span class="tag">COR3 · 2251</span><h4>RepEnt</h4><p>按 CORIE 合同远程部署的可核销人力单位。逐星拒绝将其完全视为耗材：损耗计入成本，姓名单独归档。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="comms">
+    <h2>对外问询口径｜EXTERNAL COMMS</h2>
+    <div class="panel">
+      <div class="meta"><code>AA-COM/2251</code> · 公共关系与名录问询标准答复 · 不涉权限字段</div>
+      <details class="qa"><summary>「泰拉集团不是早倒闭了吗？」</summary><div class="det-body">没倒闭。塔科夫的灰烬里它完成了目标，两百年后只是换了个不再指向死星的名字。CORIE 名录里的承继关系可查，编号 <code>AA-CORP/2251-001</code>。</div></details>
+      <details class="qa"><summary>「给 Terra 打工能准时领到 CR 吗？」</summary><div class="det-body">在诺文斯克不能，在 2251 能。CORIE 节点按风险自动结算，我们连拖薪的权限都没有——旧泰拉欠 USEC 的账，这回由系统替我们还了。</div></details>
+      <details class="qa"><summary>「你站 CCS 还是 PCF？」</summary><div class="det-body">都不站。我买的是大气标段的承保权，不是旗号。向 CCS 报备坐标，不介入 PCF 的旗帜之争，不接清剿与护航。谁让穹顶通电，谁就是甲方。</div></details>
+      <details class="qa"><summary>「为什么拒绝把 RepEnt 当耗材核销？」</summary><div class="det-body">损耗照实计入成本，姓名单独归档。CORIE 允许承包商把人写成数字，但没规定我们必须忘记名字。<span class="expunged" data-tag="CORE DIRECTIVE" title="DATA EXPUNGED // NO RECOVERY"></span></div></details>
+    </div>
+  </section>
+
+  <section id="terminal">
+    <h2>CORIE 指令台｜INTERACTIVE CONSOLE</h2>
+    <div class="panel">
+      <div class="meta"><code>AD ASTRA // TERMINAL v2251</code> · 本地查询演示 · 不连接 CORIE 实际节点</div>
+      <div class="console">
+        <div class="console-row">
+          <span class="prompt">CORIE&gt;</span>
+          <input id="cmd-input" type="text" placeholder="输入命令，例如 STATUS / WHOIS 10" autocomplete="off">
+          <button id="cmd-run" type="button">EXECUTE</button>
+        </div>
+        <div class="cmd-chips">
+          <button class="cmd-chip" type="button" data-cmd="HELP">HELP</button>
+          <button class="cmd-chip" type="button" data-cmd="STATUS">STATUS</button>
+          <button class="cmd-chip" type="button" data-cmd="LEDGER">LEDGER</button>
+          <button class="cmd-chip" type="button" data-cmd="REPNODE-M7">REPNODE-M7</button>
+          <button class="cmd-chip" type="button" data-cmd="SALVATION 89.0">SALVATION 89.0</button>
+          <button class="cmd-chip" type="button" data-cmd="WHOIS 10">WHOIS 10</button>
+          <button class="cmd-chip" type="button" data-cmd="CLEARANCE">CLEARANCE</button>
+        </div>
+        <div class="console-out" id="console-out">CORIE // AD ASTRA TERMINAL READY. TYPE HELP OR SELECT A COMMAND.</div>
+      </div>
+    </div>
+  </section>
+
   <footer>
     <div class="teal">PER ORDINEM AD ASTRA · 以秩序抵达星辰</div>
     <div>CORIE 名录在册（A+）｜不绑定任何单一星球｜CYCLE 2251</div>
@@ -526,6 +680,29 @@ footer .teal{color:var(--teal)}
   ];
   var i=0,el=document.getElementById('signal-line');
   if(el)setInterval(function(){i=(i+1)%lines.length;el.textContent=lines[i];},4200);
+
+  var out=document.getElementById('console-out');
+  var input=document.getElementById('cmd-input');
+  var run=document.getElementById('cmd-run');
+  function exec(raw){
+    var k=(raw||'').trim().toUpperCase();
+    var cmds={
+      'HELP':'COMMANDS: HELP / STATUS / LEDGER / REPNODE-M7 / SALVATION 89.0 / WHOIS 10 / CLEARANCE',
+      'STATUS':'AD ASTRA // CORIE A+ // BLUE MARS PHASE I // ACTIVE\nREPORTING: CCS  >  NO PCF FLAG  >  NO PURGE / ESCORT CONTRACTS',
+      'LEDGER':'REPENT RECOVERY LEDGER // 2251\nLOSSES BOOKED AS COST // NAMES FILED SEPARATELY\n▓▓▓▓▓ [DATA EXPUNGED // CORE DIRECTIVE]',
+      'REPNODE-M7':'NODE LINK PENDING // ░░▓▓░░▓▓░░\nCROSS-REF: USOL CDC / SKY_ARC.txt / SBS4 / OPS_Archive',
+      'SALVATION 89.0':'SALVATION 89.0 MHz // SIGNAL ACTIVE\nLOOK DEEPER INTO THE WEB CODE\nRIGHTEOUS HARDSHIPS CONQUERED\nСОТРУДНИК №10 // ▓▓▓▓▓▓▓ [DATA EXPUNGED]',
+      'WHOIS 10':'ACCESS DENIED // СОТРУДНИК №10\n▓▓▓▓▓ DATA EXPUNGED ▓▓▓▓▓\nDATA REMOVED BY CORE DIRECTIVE · NO RECOVERY',
+      'CLEARANCE':'LEVEL 7 // '+expunged+' FIELDS PERMANENTLY EXPUNGED\n'+(document.body.classList.contains('decrypted')?'GRANTED · MASKED FIELDS REVEALED':'MASKED FIELDS SEALED · REQUEST ACCESS TO REVEAL')
+    };
+    if(out)out.textContent=cmds[k]||('ERR // UNKNOWN COMMAND: '+k+'  (TYPE HELP)');
+  }
+  if(run)run.addEventListener('click',function(){exec(input?input.value:'');});
+  if(input)input.addEventListener('keydown',function(e){if(e.key==='Enter')exec(input.value);});
+  var chips=document.querySelectorAll('.cmd-chip');
+  for(var j=0;j<chips.length;j++){
+    chips[j].addEventListener('click',function(){exec(this.getAttribute('data-cmd'));});
+  }
 })();
 </script>
 </body>
