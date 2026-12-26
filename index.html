@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>逐星集团 AD ASTRA · CORIE 名录档案</title>
+<style>
+:root{
+  --bg:#0a0d0f; --panel:#10161a; --panel2:#141d21; --line:#223036;
+  --silver:#d9e2e4; --muted:#8aa0a6; --teal:#4ec9bd; --teal-dim:#1e6b66;
+  --rust:#c46742; --ice:#8fd4e8; --shadow:0 18px 48px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--silver);
+  font-family:"Segoe UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+  line-height:1.85; font-size:15px;
+  background-image:
+    linear-gradient(rgba(78,201,189,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(78,201,189,.025) 1px,transparent 1px);
+  background-size:44px 44px;
+}
+code,.mono{font-family:Consolas,"SFMono-Regular",Menlo,monospace;font-size:.88em;color:var(--ice);background:rgba(143,212,232,.08);padding:1px 6px;border-radius:3px;border:1px solid rgba(143,212,232,.14)}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+mark{background:linear-gradient(90deg,rgba(78,201,189,.28),rgba(78,201,189,.08));color:#eafaf8;padding:2px 8px;border-radius:3px}
+blockquote{margin:14px 0;padding:10px 18px;border-left:2px solid var(--teal-dim);background:rgba(78,201,189,.05);color:#cfe3e2}
+blockquote p{margin:6px 0}
+h1,h2,h3,h4{color:var(--silver);letter-spacing:.04em;line-height:1.35}
+h2{font-size:1.35rem;margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:6px;height:6px;background:var(--teal);transform:rotate(45deg);box-shadow:0 0 10px var(--teal)}
+h3{font-size:1.08rem;color:var(--teal);margin:24px 0 10px}
+strong{color:#f0f6f7}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px 80px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(10,13,15,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:960px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:Consolas,monospace;letter-spacing:.16em;font-size:.82rem;color:var(--teal)}
+.brand .dot{width:8px;height:8px;border:1px solid var(--teal);transform:rotate(45deg);box-shadow:0 0 8px var(--teal)}
+.status{font-family:Consolas,monospace;font-size:.74rem;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+.status b{color:var(--teal);font-weight:600}
+.status .rust{color:var(--rust)}
+
+/* hero */
+.hero{position:relative;padding:76px 20px 58px;text-align:center;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 50% 30%,rgba(78,201,189,.10),transparent 62%)}
+.hero svg.bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.34}
+.hero-inner{position:relative;z-index:1}
+.hero h1{font-size:clamp(1.9rem,4.5vw,2.9rem);letter-spacing:.18em;margin:0 0 6px;font-weight:600}
+.hero .sub{font-family:Consolas,monospace;letter-spacing:.22em;color:var(--teal);font-size:.84rem;margin-bottom:30px}
+.hero img{width:min(100%,820px);height:auto;display:block;margin:0 auto 28px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.hero .tagline{font-size:1.06rem;letter-spacing:.06em}
+.badges{margin-top:24px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.badge{font-family:Consolas,monospace;font-size:.72rem;letter-spacing:.1em;padding:4px 12px;border:1px solid var(--teal-dim);color:var(--teal);background:rgba(78,201,189,.07)}
+.badge.rust{border-color:rgba(196,103,66,.55);color:var(--rust);background:rgba(196,103,66,.07)}
+.badge.silver{border-color:#3a4a50;color:var(--muted);background:rgba(255,255,255,.02)}
+
+/* nav */
+.nav{display:flex;gap:8px;flex-wrap:wrap;padding:20px 0 4px}
+.nav a{font-family:Consolas,monospace;font-size:.76rem;letter-spacing:.06em;padding:6px 12px;border:1px solid var(--line);background:var(--panel);color:var(--muted)}
+.nav a:hover{border-color:var(--teal-dim);color:var(--teal);text-decoration:none}
+
+/* sections */
+section{margin-top:52px;scroll-margin-top:70px}
+.panel{background:var(--panel);border:1px solid var(--line);padding:26px 30px;box-shadow:var(--shadow)}
+.panel p{margin:0 0 14px}
+.notice{border-left:3px solid var(--teal);background:linear-gradient(90deg,rgba(78,201,189,.08),rgba(78,201,189,0))}
+.meta{font-family:Consolas,monospace;font-size:.78rem;color:var(--muted);letter-spacing:.06em;margin-bottom:18px}
+.sig{text-align:right;margin-top:22px;color:var(--muted);font-size:.9rem}
+.sig strong{color:var(--silver)}
+
+/* timeline */
+.timeline{position:relative;padding-left:34px;margin-top:20px}
+.timeline::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:1px;background:linear-gradient(var(--teal),var(--teal-dim),var(--rust))}
+.era{position:relative;margin-bottom:28px}
+.era::before{content:"";position:absolute;left:-30px;top:8px;width:9px;height:9px;background:var(--bg);border:2px solid var(--teal);transform:rotate(45deg);box-shadow:0 0 10px rgba(78,201,189,.5)}
+.era.dark::before{border-color:var(--rust);box-shadow:0 0 10px rgba(196,103,66,.5)}
+.era .year{font-family:Consolas,monospace;font-size:.78rem;letter-spacing:.14em;color:var(--teal);margin-bottom:3px}
+.era.dark .year{color:var(--rust)}
+.era h3{margin:0 0 8px;font-size:1.12rem;color:var(--silver)}
+.era p{margin:0 0 10px;color:#c2d2d5}
+
+/* tables */
+table{width:100%;border-collapse:collapse;margin:14px 0 18px;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--panel2);color:var(--teal);font-weight:600;letter-spacing:.04em}
+tr:nth-child(even) td{background:rgba(255,255,255,.015)}
+td code{white-space:nowrap}
+
+/* lists */
+ul,ol{padding-left:22px;margin:10px 0 16px}
+li{margin:6px 0}
+li::marker{color:var(--teal-dim)}
+
+/* details */
+details{margin:10px 0 4px;border:1px solid var(--line);background:rgba(255,255,255,.015)}
+summary{cursor:pointer;padding:10px 16px;font-family:Consolas,monospace;font-size:.8rem;letter-spacing:.08em;color:var(--teal);list-style:none;user-select:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸ ";color:var(--rust)}
+details[open] summary::before{content:"▾ "}
+details[open] summary{border-bottom:1px solid var(--line)}
+.det-body{padding:18px 20px 6px}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:16px}
+.gallery figure{margin:0;border:1px solid var(--line);background:var(--panel);padding:14px;text-align:center}
+.gallery img{width:100%;height:auto;display:block;border:1px solid rgba(255,255,255,.05)}
+.gallery figcaption{font-family:Consolas,monospace;font-size:.76rem;color:var(--muted);margin-top:10px;letter-spacing:.08em}
+.illust{margin:22px 0 4px;border:1px solid var(--line);background:var(--panel);padding:10px}
+.illust img{width:100%;height:auto;display:block;border:1px solid rgba(255,255,255,.05)}
+.illust figcaption{font-family:Consolas,monospace;font-size:.74rem;letter-spacing:.1em;color:var(--muted);margin-top:8px;padding-left:2px}
+
+/* classified / redaction */
+.redact{
+  display:inline-block;background:#040607;color:transparent;border-bottom:1px solid #2b3b40;
+  padding:0 7px;cursor:help;user-select:none;transition:background .25s,color .25s;
+  position:relative;vertical-align:baseline
+}
+.redact::after{content:"████████";color:#243238;letter-spacing:2px;font-family:Consolas,monospace;white-space:nowrap}
+.redact[data-mask="hatch"]::after{content:"▓▓▒▒░░▓▓▒▒";color:#314146;letter-spacing:3px}
+.redact[data-mask="cross"]::after{content:"╳╳╳╳╳╳";color:#39484e;letter-spacing:2px}
+.redact[data-mask="slash"]::after{content:"░░▓▓░░▓▓";color:#2a3a40;letter-spacing:2px}
+.redact:hover,.redact:focus{color:var(--ice);background:rgba(143,212,232,.10)}
+.redact:hover::after,.redact:focus::after{content:""}
+body.decrypted .redact{color:#e6f7f8;background:rgba(143,212,232,.06);border-bottom-color:var(--teal-dim)}
+body.decrypted .redact::after{content:""}
+
+/* permanent expungement: source text is physically gone, not recoverable */
+.expunged{
+  display:inline-block;position:relative;vertical-align:baseline;padding:0 8px;
+  font-family:Consolas,monospace;letter-spacing:2px;color:#5b2121;
+  background:repeating-linear-gradient(135deg,#06080a 0 6px,#1a1212 6px 8px);
+  border-bottom:1px dashed rgba(196,103,66,.55);cursor:not-allowed;user-select:none
+}
+.expunged::after{content:"▓▓▓▓▓ ▒▒▒▒";color:#6e2b2b;letter-spacing:1px}
+.expunged[data-tag]::before{
+  content:attr(data-tag);position:absolute;right:-4px;top:-11px;font-size:.5rem;
+  letter-spacing:.08em;color:var(--rust);background:#0a0d0f;padding:0 3px;
+  border:1px solid rgba(196,103,66,.4);white-space:nowrap
+}
+body.decrypted .expunged::after{content:"░░░░ DATA EXPUNGED ░░░░";color:#8a3a3a}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-family:Consolas,monospace;font-size:.7rem;letter-spacing:.06em;color:var(--muted);margin:-8px 0 16px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend .sw{font-style:normal;letter-spacing:1px;border:1px solid #2b3b40;padding:0 4px;background:#040607;color:#55696f}
+.legend .sw.expunge{color:#8a3a3a;border-color:rgba(196,103,66,.5);border-style:dashed}
+.legend .sw.hatch{color:#5b7a80}
+.scrub-band{
+  position:absolute;left:0;right:0;bottom:0;height:56%;display:flex;align-items:center;justify-content:center;
+  background:repeating-linear-gradient(135deg,rgba(6,8,10,.94) 0 7px,rgba(26,18,18,.94) 7px 10px);
+  color:#8b3a3a;font-family:Consolas,monospace;font-size:.6rem;letter-spacing:.14em;
+  border-top:1px dashed rgba(196,103,66,.55);text-align:center;padding:0 6px
+}
+.classified-stamp{display:inline-block;font-family:Consolas,monospace;font-size:.74rem;letter-spacing:.22em;color:var(--rust);border:1px solid var(--rust);padding:3px 12px;transform:rotate(-4deg);opacity:.82;margin:8px 0}
+.decrypt-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 18px;padding:10px 14px;border:1px solid var(--line);background:rgba(196,103,66,.05)}
+.decrypt-btn{font-family:Consolas,monospace;font-size:.76rem;letter-spacing:.1em;color:var(--rust);background:transparent;border:1px solid var(--rust);padding:6px 14px;cursor:pointer;transition:.2s}
+.decrypt-btn:hover{background:rgba(196,103,66,.16);color:#f0b298}
+body.decrypted .decrypt-btn{color:var(--teal);border-color:var(--teal-dim)}
+.secret-row{background:rgba(196,103,66,.06)!important}
+.secret-row td{color:var(--muted);font-style:italic}
+.signal{font-family:Consolas,monospace;font-size:.74rem;letter-spacing:.1em;color:var(--muted);margin-top:16px;display:flex;align-items:center;justify-content:center;gap:8px}
+.signal .dot{width:6px;height:6px;background:var(--rust);border-radius:50%;animation:blink 1.6s infinite}
+@keyframes blink{0%,100%{opacity:1;box-shadow:0 0 8px var(--rust)}50%{opacity:.2;box-shadow:none}}
+.illust{position:relative;overflow:hidden}
+.illust::before{content:"CORIE // VISUAL ARCHIVE";position:absolute;top:18px;left:18px;font-family:Consolas,monospace;font-size:.62rem;letter-spacing:.14em;color:rgba(217,226,228,.6);background:rgba(10,13,15,.72);border:1px solid rgba(78,201,189,.25);padding:2px 8px;z-index:1}
+.illust img,.gallery img{transition:transform .5s ease,filter .5s ease}
+.illust:hover img,.gallery figure:hover img{transform:scale(1.025);filter:contrast(1.06)}
+.idwall{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:16px}
+.idcard{border:1px solid var(--line);background:var(--panel2);padding:10px;position:relative}
+.idcard::before{content:"CORIE // PERSONNEL FILE";position:absolute;top:18px;left:18px;font-family:Consolas,monospace;font-size:.58rem;letter-spacing:.12em;color:rgba(217,226,228,.72);background:rgba(10,13,15,.78);border:1px solid rgba(78,201,189,.28);padding:2px 6px;z-index:1}
+.idcard.sealed::before{content:"ACCESS DENIED // №10";border-color:rgba(196,103,66,.6);color:var(--rust)}
+.idcard img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;border:1px solid rgba(255,255,255,.06);filter:contrast(1.04)}
+.idcard .code{font-family:Consolas,monospace;font-size:.68rem;letter-spacing:.1em;color:var(--teal);margin-top:9px}
+.idcard .name{font-size:.92rem;color:var(--silver);margin:3px 0 2px}
+.idcard .role{font-size:.78rem;color:var(--muted)}
+.idcard.sealed .name{color:var(--rust)}
+.idcard.sealed .name::after{content:" ▓▓▓";letter-spacing:2px;color:#8a3a3a}
+.idcard.sealed img{filter:grayscale(1) brightness(.3) contrast(1.5)}
+.idcard .photo-wrap{position:relative}
+
+/* footer */
+footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--line);text-align:center;font-family:Consolas,monospace;font-size:.78rem;color:var(--muted);letter-spacing:.1em}
+footer .teal{color:var(--teal)}
+@media(max-width:640px){.panel{padding:20px 16px}.hero{padding:52px 14px 40px}.wrap{padding:0 14px 60px}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><span class="dot"></span> CORIE // AD ASTRA</div>
+    <div class="status">
+      <span>REGISTRY <b>A+</b></span>
+      <span>CYCLE <b>2251</b></span>
+      <span>THEATER <span class="rust">BLUE MARS</span></span>
+      <span>STATUS <b>ACTIVE</b></span>
+      <span>CLEARANCE <b id="clearance">LEVEL 7</b></span>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <svg class="bg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="#4ec9bd" stroke-width="1">
+      <circle cx="600" cy="210" r="150" opacity=".35"/>
+      <circle cx="600" cy="210" r="195" opacity=".18" stroke-dasharray="4 10"/>
+      <circle cx="600" cy="210" r="250" opacity=".10"/>
+      <line x1="600" y1="10" x2="600" y2="410" opacity=".35"/>
+      <ellipse cx="600" cy="210" rx="270" ry="72" transform="rotate(-18 600 210)" opacity=".3"/>
+    </g>
+    <g fill="#4ec9bd" opacity=".55">
+      <rect x="596" y="56" width="8" height="8" transform="rotate(45 600 60)"/>
+      <rect x="596" y="356" width="8" height="8" transform="rotate(45 600 360)"/>
+      <rect x="376" y="206" width="8" height="8" transform="rotate(45 380 210)"/>
+      <rect x="816" y="206" width="8" height="8" transform="rotate(45 820 210)"/>
+    </g>
+  </svg>
+  <div class="hero-inner">
+    <h1>逐星集团</h1>
+    <div class="sub">AD ASTRA · INTERSTELLAR HOLDINGS</div>
+    <img src="https://iili.io/XuJk2RZL.png" alt="逐星集团 · 轨道升空枢纽" fetchpriority="high" decoding="async">
+    <div class="tagline"><mark>泰拉没有死。它只是不再需要一颗叫 Terra 的名字。</mark></div>
+    <div class="badges">
+      <span class="badge">PER ORDINEM AD ASTRA</span>
+      <span class="badge rust">CORIE RISK RATING A+</span>
+      <span class="badge silver">AA-CORP/2251-001</span>
+      <span class="badge silver">BLUE MARS · PHASE I</span>
+    </div>
+    <div class="classified-stamp">CORIE // CLASSIFIED · LEVEL 7</div>
+    <div class="signal"><span class="dot"></span><span id="signal-line">SALVATION 89.0 MHz // SIGNAL ACTIVE</span></div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <nav class="nav">
+    <a href="#notice">更名公告</a>
+    <a href="#history">公司历程</a>
+    <a href="#registry">企业名录</a>
+    <a href="#tasks">任务清单</a>
+    <a href="#roster">人员名单</a>
+    <a href="#blackdivision">黑师与教团</a>
+    <a href="#corereport">CORE 报告</a>
+    <a href="#idwall">机密证件</a>
+    <a href="#identity">识别标识</a>
+  </nav>
+
+  <section id="notice">
+    <h2>关于「泰拉集团」正式更名为逐星集团（AD ASTRA）的公告</h2>
+    <div class="panel notice">
+      <div class="meta"><code>AA-CORP/2251-001</code> ｜ CORIE 名录变更备案 ｜ 生效日期：2251</div>
+      <p>自本公告发布之日起，原 TerraGroup（泰拉集团）在册人员、承继资产、协议与在履约标段，正式以 <strong>逐星集团（AD ASTRA / Ad Astra Interstellar Holdings）</strong> 名义运作。「泰拉」之名随故土一并封存，不再作为 CORIE 注册主体使用。</p>
+      <p>更名理由不作修饰：Terra 指称的是一颗已经毁灭的星球。继续以它命名，是悼词，不是航向。两百年过去，我们不再以故土命名，而以航向命名。</p>
+      <h3>承继条款</h3>
+      <ul>
+        <li>既有 CORIE 风险评级 A+、FREEL 权限、CR 结算通道与节点备案全部有效，仅变更登记主体名称；</li>
+        <li>蓝色火星重建标段、供电与通讯恢复工程、「移动教堂」修复序列及「无名者协议」承继关系不变；</li>
+        <li>人员名册、RepEnt 回收编号与安保编制（Hochmetall Security）不作调整；</li>
+        <li>旧有标识及一切含地球或单一星球图形的文件同步作废，统一启用 <code>AD ASTRA</code> 字标与 <em>Per Ordinem ad Astra</em> 格言。</li>
+      </ul>
+      <p>档案可以归档，名字可以注销，协议仍然生效。我们只是换了一个不再指向废墟的名字，继续把秩序带到星辰。</p>
+      <div class="sig"><strong>——逐星集团 AD ASTRA</strong><br>原诺文斯克泰拉集团全体在册人员 · CORIE 备案回执 <code>AA-CORP/2251-001</code></div>
+    </div>
+  </section>
+
+  <section id="history">
+    <h2>公司历程｜AD ASTRA Corporate History</h2>
+    <div class="panel">
+      <blockquote><p><strong>逐星不是泰拉的遗孤。泰拉从未被注销——它在塔科夫的灰烬里完成了目标，赢下了新世界；两百年后，它只是换掉了一个指向死星的名字。</strong></p></blockquote>
+      <div class="timeline">
+        <div class="era">
+          <div class="year">1986</div>
+          <h3>一闪</h3>
+          <p>冷战期间，苏联乌拉尔一座地下秘密设施的实验发生事故：天空闪过一道无人能解释的光，一块地球土地被整体传送到月球背面。后来的人们说，「一切都始于一闪」。</p>
+          <p>此后数十年，全球秩序持续分裂，饥荒、冲突与制度失效蔓延，这一段历史被称为<strong>动乱时代</strong>。到 21 世纪初，人类已站在集体毁灭的悬崖边。</p>
+        </div>
+        <div class="era">
+          <div class="year">动乱时代末期 · 诺文斯克</div>
+          <h3>收网</h3>
+          <p>泰拉集团（TerraGroup）以跨国生物技术集团之名进入诺文斯克特别经济区，承担区域级生物技术与工业项目。围绕设施准入与监管权限的争议逐步升级为区域对峙；依安保合同授权，USEC 维持设施准入管制，黑师执行资产回收与档案封存，管理层则有序转移核心人员与关键资产。此后区域封锁、各方交火，城市陷入持续冲突。</p>
+          <p>实验室里跑着另一套东西：「无名者协议」、被掺进民用燃料销往全球的<strong>蓝冰</strong>催化剂、造成全城蓝闪与电磁失效的 #1156「蓝火」、记录一切行为的「世界之眼」ARRS，以及在街区里等待「降临」的教团。总部那道「关闭基地、销毁数据」的命令并非溃败，而是收网的最后一步。<span class="redact" data-mask="hatch" tabindex="0">收网对象见附件四</span></p>
+        </div>
+        <div class="era dark">
+          <div class="year">坠入黑暗</div>
+          <h3>灰烬里的救世主</h3>
+          <p>真相没能被带出塔科夫。Terminal 的港口尽头，城市连同全部罪证被核弹夷为平地；没有证据，便没有人能追责。</p>
+          <p>泰拉从灰烬里以「救世主」的姿态重新登场——它制造了废墟，又成为废墟之上唯一能恢复秩序的力量。四个结局里凡真相未出者，泰拉都活下来、坐大，最终让世界俯首。<strong>它完成了目标。</strong></p>
+        </div>
+        <div class="era">
+          <div class="year">两百年 · 从救世主到 CORIE</div>
+          <h3>行星尺度的秩序</h3>
+          <p>动乱时代走到尽头。一个自称为「核心」（CORE）的组织汇聚人类残存力量，说服各国政府，终结饥荒与战争，建立 CORIE（Corporate Interspace Environment）框架，把战争、技术与信用点统一到同一条公理下：<strong>价值由风险定义</strong>。</p>
+          <p>月球背面那块被「一闪」送走的苏联土地，成了各方争夺的焦点；太空电梯、环状空间站、Solaris 船队与 REPNODE 节点陆续铺开，人类进入太阳系殖民时代。从诺文斯克那张协议到 CORIE，是同一套逻辑扩大到整个太阳系：把危险标价，把人做成可部署的 RepEnt，把救赎做成合同。CORE 自诩「所有理性的核心」，被赞颂为救世主——泰拉在塔科夫演练过的剧本，两百年后在行星尺度上重演。泰拉从未离场。</p>
+        </div>
+        <div class="era">
+          <div class="year">2251 · 更名，而非重生</div>
+          <h3>AD ASTRA</h3>
+          <p>地球在殖民世纪里彻底毁去。Terra——「大地」——从一个赢家的商号，变成了一颗死星的墓志铭。</p>
+          <p>原泰拉在册人员以 <strong>AD ASTRA（逐星集团 / Ad Astra Interstellar Holdings）</strong> 之名在 CORIE 名录完成备案，风险评级 A+，承继「无名者协议」与全部档案。《关于「泰拉集团」正式更名为逐星集团的公告》（<code>AA-CORP/2251-001</code>）生效；旧标识及一切地球图形作废，格言调整为 <em>Per Ordinem ad Astra · 以秩序抵达星辰</em>。</p>
+          <p>这不是重铸残垣，而是胜利者换了一面不再指向废墟的旗。</p>
+        </div>
+        <div class="era">
+          <div class="year">2251 · 蓝色火星</div>
+          <h3>第一阶段重建</h3>
+          <p>逐星向 CORIE 提交的首个标段落在<strong>蓝色火星</strong>：恢复撤离点供电、接通山地巨型卫星天线、参与全服级事件——修复损毁的<strong>十层履带移动教堂</strong>。</p>
+          <p>自 <strong>The Island</strong> 投放的 RepEnt 全部登记回收编号，损耗计入成本，姓名单独归档；当年 USEC 被合约抛下，两百年后连可核销的耗材也要写进账本，才算秩序。前 USEC 与黑师人员以 <strong>Hochmetall Security</strong> 承包资质编入安保序列，随行教团驻教堂，守听 <code>Salvation</code> 频段，回收「守望者」档案；向 CCS 报备坐标，不介入 PCF 旗帜之争，不接清剿与护航。</p>
+        </div>
+        <div class="era">
+          <div class="year">航向</div>
+          <h3>不止一颗星球</h3>
+          <p>蓝色火星只是第一处被重新装订的坐标。轨道空间站、月球、金星与更远的殖民地都在 CORIE 标段队列里。</p>
+          <blockquote><p>泰拉没有死。它只是不再需要一颗叫 Terra 的名字。<br>谁让穹顶通电，谁就是甲方。</p></blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="registry">
+    <h2>CORIE 企业名录｜新增条目</h2>
+    <div class="panel">
+      <blockquote>
+        <p><strong>AD ASTRA</strong> <span class="mono">(Ad Astra Interstellar Holdings)</span><br>Interstellar migration and colony-reconstruction syndicate, contracting CORIE-rated recovery of atmospheric, power and habitat infrastructure across contested zones.</p>
+        <p><strong>逐星集团</strong> — 星际移民与殖民地重建联合体，承接 CORIE 风险定价的大气、供电与栖息地基础设施恢复标段。</p>
+      </blockquote>
+      <h3>集团大纲</h3>
+      <table>
+        <tr><th>项目</th><th>内容</th></tr>
+        <tr><td>注册状态</td><td>CORIE 名录在册，风险评级 A+；承继原 TerraGroup 档案与「无名者协议」</td></tr>
+        <tr><td>主营业务</td><td>星际移民安置、殖民地重建、封闭生态与大气工程、轨道栖息地修复</td></tr>
+        <tr><td>首阶段标段</td><td><strong>Blue Mars</strong>：恢复撤离点供电、接通巨型卫星天线、参与全服事件「移动教堂」修复</td></tr>
+        <tr><td>部署方式</td><td>自 <strong>The Island</strong> 远程投放 <strong>RepEnt</strong>，按 CORIE 合同执行、携载具与无人机</td></tr>
+        <tr><td>安保编制</td><td>以 <strong>Hochmetall Security</strong> 承包资质登记；原 USEC／Black Division 人员编入</td></tr>
+        <tr><td>结算原则</td><td>按「价值由风险定义」经 CORIE 节点自动划付，不代管、不截留；损耗计入成本，姓名单独归档</td></tr>
+        <tr><td>对外立场</td><td>向 <strong>CCS</strong> 报备坐标，不介入 <strong>PCF</strong> 旗帜之争，不接清剿与护航</td></tr>
+        <tr><td>格言</td><td><em>Per Ordinem ad Astra</em> · 以秩序抵达星辰</td></tr>
+      </table>
+      <h3>与名录企业的分工</h3>
+      <ul>
+        <li><strong>USOL</strong>：轨道运输与物流走廊 → 逐星的人员／物资投递</li>
+        <li><strong>Astrocorp</strong>：深空阵列与长距收发 → 逐星战区通讯链路</li>
+        <li><strong>CoreTech Industries</strong>：计算处理器与赛博接口 → RepEnt 部署硬件</li>
+        <li><strong>Hochmetall Security</strong>：驻防与战壕防务 → 逐星安保与黑师编制</li>
+        <li><strong>Terra Mater</strong>：大气工程与农业生物合成 → 逐星承继其技术资质</li>
+      </ul>
+      <figure class="illust"><img src="https://iili.io/7fmYDY9Q.png" alt="CORIE 轨道走廊与节点站" loading="lazy" decoding="async"><figcaption>FIG.01 // CORIE DISTRIBUTED TRANSIT NODES · 轨道走廊与节点站</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="tasks">
+    <h2>附件一：蓝色火星第一阶段任务清单</h2>
+    <div class="panel">
+      <div class="meta"><code>AA-BM/2251-001</code> ｜ 一句话：以逐星集团的 CORIE 标段，在蓝色火星恢复供电与通讯，并接下全服重建事件「移动教堂」。</div>
+      <details><summary>展开查看任务清单</summary><div class="det-body">
+      <ul>
+        <li>在 CORIE 终端完成标段备案，用 FREEL 编号核验权限、Renown 与 CR 结算，按「价值由风险定义」定价</li>
+        <li>自 <strong>The Island</strong> 远程投放 <strong>RepEnt</strong> 进入 <strong>Blue Mars</strong>，携带载具与无人机</li>
+        <li>恢复撤离点所需<strong>供电</strong>，接通山地<strong>巨型卫星天线</strong>，重建通讯链路</li>
+        <li>参与全服事件：修复火星上损毁的<strong>十层履带移动教堂</strong>，改变地图格局</li>
+        <li>向 <strong>CCS</strong> 报备作业坐标，不介入 <strong>PCF</strong> 的旗帜之争</li>
+        <li>以 access items / barter credits 解锁条件撤离，带回 <code>SBS4</code> 密封流体模块（BIOHAZARD）与逐星集团大气／生物合成样本</li>
+        <li>全部 RepEnt 损耗计入 CORIE 成本，操作者姓名单独归档</li>
+      </ul>
+      <blockquote><p>不接清剿，不接护航，不站旗号。谁让穹顶通电，谁就是甲方。</p></blockquote>
+      <figure class="illust"><img src="https://iili.io/WwxWC168.png" alt="十层履带移动教堂修复" loading="lazy" decoding="async"><figcaption>FIG.02 // ORBITAL DRYDOCK · 十层履带移动教堂修复序列（概念演绎 · 非官方美术）</figcaption></figure>
+      </div></details>
+    </div>
+  </section>
+
+  <section id="roster">
+    <h2>附件二：人员名单｜Личный состав · AD ASTRA, Blue Mars, 2251</h2>
+    <div class="panel">
+      <details><summary>展开查看人员名单</summary><div class="det-body">
+      <table>
+        <tr><th>Имя / Фамилия</th><th>Должность и корпорация</th><th>中文职责</th></tr>
+        <tr><td>Артём Сергеевич Волков</td><td>Руководитель контракта · AD ASTRA</td><td>标段负责人</td></tr>
+        <tr><td>Елена Викторовна Соколова</td><td>Инженер атмосферной инженерии · AD ASTRA</td><td>大气工程</td></tr>
+        <tr><td>Наталья Игоревна Морозова</td><td>Специалист по агробиосинтезу · AD ASTRA</td><td>农业生物合成</td></tr>
+        <tr><td>Дмитрий Андреевич Орлов</td><td>Оператор RepEnt · Остров (The Island)</td><td>岛上复制体操作</td></tr>
+        <tr><td>Сергей Павлович Ковалёв</td><td>Техник интерфейсов RepEnt · CoreTech Industries</td><td>复制体硬件／接口</td></tr>
+        <tr><td>Илья Петрович Громов</td><td>Инженер логистики · USOL</td><td>轨道运输与补给</td></tr>
+        <tr><td>Ольга Михайловна Белова</td><td>Офицер связи CORIE · Astrocorp</td><td>CORIE 终端／远程阵列</td></tr>
+        <tr><td>Виктор <span class="redact" data-mask="cross" tabindex="0">Николаевич</span> Зайцев</td><td>Контрактник · Hochmetall Security</td><td>驻防与战壕防务</td></tr>
+        <tr><td>Анна Дмитриевна Лебедева</td><td>Офицер связи с CCS</td><td>CCS 报备联络</td></tr>
+        <tr class="secret-row"><td><span class="expunged" data-tag="EXPUNGED" title="CORE DIRECTIVE // NO RECOVERY"></span></td><td><code>PERSON // UNRESOLVED</code></td><td><span class="expunged" data-tag="CORE" title="CORE DIRECTIVE // NO RECOVERY"></span> · 仅在 <code>Salvation</code> 频段被呼号一次</td></tr>
+      </table>
+      <blockquote><p>Список не подлежит публикации в CORIE. Все — бывшие сотрудники TerraGroup, Норвинск; регистрация под лицензией AD ASTRA.<br>（不录入 CORIE 公共名录；全员为原诺文斯克泰拉集团人员，现以逐星集团 AD ASTRA 名义注册。部分字段受权限遮蔽，悬停可检视。）</p></blockquote>
+      <p style="font-family:Consolas,monospace;font-size:.76rem;color:var(--rust);letter-spacing:.06em">Сотрудник №10 — <span class="expunged" data-tag="CORE DIRECTIVE" title="DATA EXPUNGED // NO RECOVERY"></span> // 第 10 名成员资料已依 CORE 指令永久抹除，不可恢复。</p>
+      <figure class="illust"><img src="https://iili.io/M3Kj4NPj.png" alt="The Island 部署舱" loading="lazy" decoding="async"><figcaption>FIG.03 // THE ISLAND · CORIE 终端与 RepEnt 部署舱</figcaption></figure>
+      </div></details>
+    </div>
+  </section>
+
+  <section id="blackdivision">
+    <h2>附件三：关于「黑师」安保建制及蓝色火星教团修复序列的补充备案</h2>
+    <div class="panel">
+      <div class="meta"><code>AA-BM/2251-001-A</code> ｜ 承继「无名者协议」</div>
+      <details><summary>展开查看补充备案与附编</summary><div class="det-body">
+      <p>依据「无名者协议」承继条款，原 TerraGroup 私设武装 USEC／Black Division 现以 <strong>Hochmetall Security</strong> 承包资质在 CORIE 重新登记，并编入逐星集团（AD ASTRA）安保序列。其随行教团不再于塔科夫街区举行仪式，改驻蓝色火星损毁的<strong>十层履带移动教堂</strong>，以「修复教堂」为公开标段，回收旧世界「守望者」档案。</p>
+      <p>教义未改：旧世界须经蓝火焚尽，新世界由无名者开启。仅将「蓝火」的载体由 #1156 电磁脉冲与「蓝冰」催化剂，转译为 CORE 的<strong>净化计划</strong>与 CORIE 名下的 RepEnt 生物合成序列；「世界之眼」即 ARRS 监测系统，在 2251 年表现为 CORIE 全域风险账本。</p>
+      <p>CCS 视其为 PCF 之外的第三股火星势力。我们向 CORIE 申报的主标段仍是「恢复可呼吸面积」——教堂每修复并移动一次，地图上便多一处可登记的坐标。前 USEC 合约人员与「黑师」清场班组接受同一份风险溢价，同样登记回收编号。</p>
+      <h3>Дополнительный личный состав｜黑师 · 教团附编</h3>
+      <table>
+        <tr><th>Имя / Фамилия</th><th>Должность и корпорация</th><th>中文职责</th></tr>
+        <tr><td>Максим Олегович Бродский</td><td>Командир группы «Чёрная дивизия» · Hochmetall Security</td><td>黑师清场班组</td></tr>
+        <tr><td>Аркадий Львович <span class="redact" data-mask="hatch" tabindex="0">Воронов</span></td><td>Капеллан ордена Неуслышанных</td><td>无名者教团司祭</td></tr>
+        <tr><td>Ирина Сергеевна Ковалёва</td><td>Хранитель архива «Стражи»</td><td>守望者档案保管</td></tr>
+        <tr><td><span class="expunged" data-tag="CORE" title="DATA EXPUNGED // NO RECOVERY"></span></td><td>Оператор радиостанции «Salvation»</td><td>Salvation 频段守听</td></tr>
+        <tr><td>Роман Викторович Гусев</td><td>Инженер восстановления мобильного собора</td><td>移动教堂修复技师</td></tr>
+      </table>
+      <blockquote><p>Бывшие контрактники USEC и Black Division. Регистрация: Hochmetall Security / AD ASTRA, CORIE.<br>（前 USEC 与黑师人员，现挂靠 Hochmetall Security／逐星集团在 CORIE 注册。）</p></blockquote>
+      <figure class="illust"><img src="https://iili.io/AMEr5fan.png" alt="无名者教团轨道礼拜舱" loading="lazy" decoding="async"><figcaption>FIG.04 // ORBITAL CHAPEL · 蓝火与守望者档案</figcaption></figure>
+      </div></details>
+    </div>
+  </section>
+
+  <section id="corereport">
+    <h2>附件四：CORE 报告｜CORIE // OPS_ARCHIVE</h2>
+    <div class="panel">
+      <div class="meta"><code>FILE: AA-BM/2251-001-A</code> · <code>CLASSIFIED</code> · <code>SOURCE: A. <span class="expunged" data-tag="EXPUNGED" title="DATA EXPUNGED // NO RECOVERY"></span></code> · <code>CROSS-REF: <span class="redact" data-mask="slash" tabindex="0">REPNODE-M7</span> / USOL CDC / SKY_ARC.txt / SBS4 / OPS_Archive</code></div>
+      <div class="classified-stamp">CORE INTERNAL // EYES ONLY</div>
+      <div class="decrypt-bar">
+        <span class="mono" style="font-size:.76rem;color:var(--muted)">ACCESS LEVEL 7 _required_ · 部分字段已由 CORIE 权限遮蔽，抹除字段不可恢复</span>
+        <button class="decrypt-btn" id="decrypt-btn" type="button">申请解密 // REQUEST ACCESS</button>
+      </div>
+      <div class="legend"><span><i class="sw">████</i> 权限遮蔽 · 可申请解密</span><span><i class="sw hatch">▓▒░</i> 分级覆盖 · 悬停检视</span><span><i class="sw expunge">▓▓▓▓</i> 永久抹除 · 不可恢复</span></div><div class="det-body">
+      <h3>一、摘要</h3>
+      <p>2251 年，CORIE 名录新增实体 <strong>AD ASTRA（逐星集团）</strong>。注册档案显示其人员主体为前 TerraGroup 在册员工——该实体在塔科夫的灰烬中完成目标、始终存续，其名称与故土则于两百年后一并封存。该实体未申请政治身份，仅以 A+ 风险评级承接 Blue Mars 重建标段，并以「承继无名者协议」作为备案依据。</p>
+      <p>CORE 评估：该实体不构成 CCS 或 PCF 的附属武装，但其行为模式与 CORIE 现有风险定价模型存在可观测偏差。</p>
+      <h3>二、已确认动作</h3>
+      <ol>
+        <li><strong>标段备案</strong>：通过 CORIE 终端提交大气／供电／栖息地恢复标段，使用 FREEL 编号核验权限、Renown 与 CR 结算，主动接受 A+ 风险溢价。</li>
+        <li><strong>远程部署</strong>：自 <strong>The Island</strong> 批量投放 RepEnt 进入 Blue Mars，携带载具与无人机。损耗率高于同级承包商，撤离成功率异常稳定；<strong>拒绝对复制体执行耗材核销，操作者姓名单独归档</strong>。</li>
+        <li><strong>基础设施恢复</strong>：恢复撤离点供电条件，接通山地巨型卫星天线；与 USOL 轨道走廊、<span class="redact" data-mask="cross" tabindex="0">Astrocorp 深空阵列</span>建立非标准数据路由。</li>
+        <li><strong>世界事件介入</strong>：参与 Blue Mars 损毁的<strong>十层履带移动教堂</strong>修复工程。修复完成后该结构开始在战区内位移，已对 CORIE 节点通行定价与战利品流通产生扰动。</li>
+        <li><strong>人员整编</strong>：以 <strong>Hochmetall Security</strong> 承包资质吸纳原 USEC／Black Division 人员，随行教团驻移动教堂；<code>Salvation</code> 频段（88.5–89.5 MHz）出现异常守听记录，与 <code>PALIMPEST Group / The Tantrum</code> 失踪案档案存在交叉引用。</li>
+        <li><strong>立场申报</strong>：向 <strong>CCS</strong> 报备作业坐标，不介入 <strong>PCF</strong> 旗帜之争，不接清剿与护航合同。在火星形成 CCS／PCF 之外的第三股登记势力。</li>
+        <li><strong>档案导入</strong>：以「历史合约」名义将旧世界「无名者协议」「守望者」相关文件导入 CORIE 数据库，申请 <code>RESTRICTED</code> 级读取权限，目前待审。<span class="redact" data-mask="hatch" tabindex="0">关联案卷：PALIMPEST / THE TANTRUM</span></li>
+      </ol>
+      <h3>三、风险评估</h3>
+      <p>风险类型：<strong>叙事性掺入，非武装叛乱</strong>。该实体将旧世界末世教义转译为 CORIE 可计价、可结算的标段，且拒绝将 RepEnt 完全视为可核销耗材——此二者均可能削弱「价值由风险定义」的纯粹性。但其交付的稳定恢复量与高溢价接纳度，对当前 CORIE 节点网络具有净正向价值。</p>
+      <h3>四、建议动作</h3>
+      <ul>
+        <li>维持 A+ 标段续签，不做权限撤销；</li>
+        <li>将 <code>AD ASTRA</code> 纳入 <code>PERSON</code>／<code>FILE</code> 交叉索引，与 <code>SBS4</code>、<code>SKY_ARC.txt</code> 并列监控；</li>
+        <li>对 RepEnt 回收编号与 <code>Salvation</code> 频段守听执行二级审计；</li>
+        <li>若移动教堂发生二次位移并影响节点定价，立即触发 CORIE 节点复核。</li>
+        <li><span class="expunged" data-tag="CORE DIRECTIVE" title="DATA EXPUNGED // NO RECOVERY"></span></li>
+      </ul>
+      <blockquote><p>没有我们的愿景，这一切都不可能实现。我们是所有理性的核心。<br><strong>— CORE // CORIE INTERNAL · END OF REPORT</strong></p></blockquote>
+      </div></details>
+    </div>
+  </section>
+
+  <section id="idwall">
+    <h2>附件五：内部机密人员证件照｜PERSONNEL ARCHIVE</h2>
+    <div class="panel">
+      <div class="meta"><code>LEVEL 7 // INTERNAL USE ONLY</code> · 证件影像取自 The Island 人事终端，部分字段依 CORE 要求遮蔽或抹除</div>
+      <div class="idwall">
+        <figure class="idcard" style="margin:0">
+          <img src="https://iili.io/HHRD6DZ2.png" alt="Артём Сергеевич Волков 证件照" loading="lazy" decoding="async">
+          <div class="code">ID // AA-001 · CLEARANCE 7</div>
+          <div class="name">Артём Сергеевич Волков</div>
+          <div class="role">Руководитель контракта · AD ASTRA<br>标段负责人</div>
+        </figure>
+        <figure class="idcard" style="margin:0">
+          <img src="https://iili.io/wavo72h8.png" alt="Елена Викторовна Соколова 证件照" loading="lazy" decoding="async">
+          <div class="code">ID // AA-002 · CLEARANCE 6</div>
+          <div class="name">Елена Викторовна Соколова</div>
+          <div class="role">Главный инженер атмосферных систем<br>大气工程</div>
+        </figure>
+        <figure class="idcard" style="margin:0">
+          <img src="https://iili.io/cDABQfpF.png" alt="Максим Олегович Бродский 证件照" loading="lazy" decoding="async">
+          <div class="code">ID // <span class="redact" data-mask="hatch" tabindex="0">HS-049</span> · CLEARANCE <span class="redact" data-mask="cross" tabindex="0">BLACK</span></div>
+          <div class="name">Максим Олегович Бродский</div>
+          <div class="role">«Чёрная дивизия» · Hochmetall Security<br>黑师清场班组</div>
+        </figure>
+        <figure class="idcard sealed" style="margin:0">
+          <div class="photo-wrap">
+            <img src="https://iili.io/DZneFKvh.png" alt="第 10 名成员 · 已抹除" loading="lazy" decoding="async">
+            <div class="scrub-band">▓▓▓▓ ░░ DATA EXPUNGED ░░ ▓▓▓▓</div>
+          </div>
+          <div class="code"><span class="redact" data-mask="dense" tabindex="0">ID // UNRESOLVED</span> · NO CLEARANCE</div>
+          <div class="name">Сотрудник №10</div>
+          <div class="role">данные заблокированы по запросу CORE<br>第 10 名成员 · 资料封存</div>
+        </figure>
+      </div>
+      <blockquote><p>所有影像均不录入 CORIE 公共名录。第 10 项仅在 <code>Salvation</code> 频段被呼号一次，姓名与身份字段已依 CORE 指令抹除，不得复制、不得归档、不得复原。</p></blockquote>
+    </div>
+  </section>
+
+  <section id="identity">
+    <h2>识别标识｜字标与头像</h2>
+    <div class="gallery">
+      <figure><img src="https://iili.io/TUF25pS7.png" alt="逐星集团字标" loading="lazy" decoding="async"><figcaption>AD ASTRA · CORPORATE WORDMARK</figcaption></figure>
+      <figure><img src="https://iili.io/MyzJLJkg.png" alt="逐星集团头像" loading="lazy" decoding="async"><figcaption>AD ASTRA · ORBITAL INSIGNIA</figcaption></figure>
+    </div>
+  </section>
+
+  <footer>
+    <div class="teal">PER ORDINEM AD ASTRA · 以秩序抵达星辰</div>
+    <div>CORIE 名录在册（A+）｜不绑定任何单一星球｜CYCLE 2251</div>
+    <div class="signal"><span class="dot"></span><span>END OF TRANSMISSION // 89.0 MHz</span></div>
+  </footer>
+
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('decrypt-btn');
+  var expunged=document.querySelectorAll('.expunged').length;
+  if(btn){
+    btn.addEventListener('click',function(){
+      var on=document.body.classList.toggle('decrypted');
+      btn.textContent=on?'重新封存 // RESEAL':'申请解密 // REQUEST ACCESS';
+      var c=document.getElementById('clearance');
+      if(c)c.textContent=on?'LEVEL 7 · GRANTED / '+expunged+' EXPUNGED':'LEVEL 7';
+    });
+  }
+  var lines=[
+    'SALVATION 89.0 MHz // SIGNAL ACTIVE',
+    'LOOK DEEPER INTO THE WEB CODE',
+    '██████ ████████ // PERSON UNRESOLVED',
+    'REPNODE-M7 // NODE LINK PENDING',
+    '▓▓▓▓▓ DATA EXPUNGED ▓▓▓▓▓',
+    'RIGHTEOUS HARDSHIPS CONQUERED',
+    'СОТРУДНИК №10 // ЗАБЛОКИРОВАНО'
+  ];
+  var i=0,el=document.getElementById('signal-line');
+  if(el)setInterval(function(){i=(i+1)%lines.length;el.textContent=lines[i];},4200);
+})();
+</script>
+</body>
+</html>
