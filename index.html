@@ -375,10 +375,16 @@ table tr:hover td:first-child{box-shadow:inset 2px 0 0 var(--teal)}
 #dossier-view{display:none;position:fixed;inset:0;z-index:260;background:rgba(5,8,10,.97);overflow-y:auto;padding:28px 20px 60px}
 #dossier-view.open{display:block;animation:layerIn .25s ease}
 .dossier-shell{max-width:860px;margin:0 auto;border:1px solid var(--teal-dim);background:var(--panel);box-shadow:0 0 60px rgba(78,201,189,.10)}
-.dossier-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--teal-dim);background:linear-gradient(90deg,rgba(78,201,189,.14),rgba(78,201,189,.02));font-family:Consolas,monospace;font-size:.7rem;letter-spacing:.1em;color:var(--teal)}
+.dossier-bar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--teal-dim);background:linear-gradient(90deg,rgba(78,201,189,.16),rgba(10,14,17,.98));font-family:Consolas,monospace;font-size:.7rem;letter-spacing:.1em;color:var(--teal)}
 .dossier-bar .sp{flex:1}
 .dossier-bar button,.dossier-bar a{font-family:Consolas,monospace;font-size:.66rem;letter-spacing:.08em;background:transparent;border:1px solid var(--line);color:var(--muted);padding:4px 10px;cursor:pointer;text-decoration:none}
 .dossier-bar button:hover,.dossier-bar a:hover{border-color:var(--teal-dim);color:var(--teal)}
+#dossier-close{color:var(--rust);border-color:rgba(196,103,66,.7);background:rgba(196,103,66,.10);font-weight:600}
+#dossier-close:hover{border-color:var(--rust);color:#f0b298;background:rgba(196,103,66,.22)}
+.dossier-foot{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;padding:22px 16px 4px;border-top:1px dashed var(--line);margin-top:26px}
+.dossier-back{font-family:Consolas,monospace;font-size:.8rem;letter-spacing:.1em;color:var(--rust);border:1px solid var(--rust);background:rgba(196,103,66,.10);padding:9px 22px;cursor:pointer;transition:.2s}
+.dossier-back:hover{background:rgba(196,103,66,.24);box-shadow:0 0 16px rgba(196,103,66,.3)}
+.dossier-foot span{font-family:Consolas,monospace;font-size:.66rem;letter-spacing:.1em;color:var(--muted)}
 .dossier-body{padding:28px 32px 36px}
 .dossier-code{font-family:Consolas,monospace;font-size:.72rem;letter-spacing:.14em;color:var(--rust)}
 .dossier-body h2{font-size:1.4rem;margin:8px 0 4px}
@@ -937,9 +943,13 @@ footer .teal{color:var(--teal)}
       <span class="sp"></span>
       <a href="#dossier/index">总索引 // INDEX</a>
       <button id="dossier-copy" type="button">复制直达链接</button>
-      <button id="dossier-close" type="button">返回 // BACK ×</button>
+      <button id="dossier-close" type="button">← 返回 // BACK ×</button>
     </div>
     <div class="dossier-body" id="dossier-body"></div>
+    <div class="dossier-foot">
+      <button class="dossier-back" type="button">← 返回分层终端 // BACK TO LAYER</button>
+      <span>或按 ESC 键返回</span>
+    </div>
   </div>
 </div>
 <script>
@@ -996,8 +1006,10 @@ footer .teal{color:var(--teal)}
   };
   var layerTitles={1:'PUBLIC REGISTRY',2:'CONTRACTS & LOGISTICS',3:'PERSONNEL & FIELD',4:'CLASSIFIED CORE'};
   var layerClear={1:1,2:3,3:5,4:7};
+  var currentLayer=1;
   function setLayer(n,scroll){
     n=Number(n)||1;
+    currentLayer=n;
     for(var a=1;a<=4;a++){var el=document.getElementById('layer-'+a);if(el)el.classList.toggle('active',a===n);}
     var btns=document.querySelectorAll('.layer-btn');
     for(var b=0;b<btns.length;b++)btns[b].classList.toggle('active',Number(btns[b].getAttribute('data-layer'))===n);
@@ -1217,7 +1229,7 @@ footer .teal{color:var(--teal)}
   }
   function route(){
     var m=window.location.hash.match(/^#dossier\/([a-z0-9-]+)$/);
-    if(!m){dv.classList.remove('open');dv.setAttribute('aria-hidden','true');return;}
+    if(!m){dv.classList.remove('open');dv.setAttribute('aria-hidden','true');document.body.style.overflow='';return;}
     var id=m[1],html,routeName=id.toUpperCase();
     if(id==='index'){html=dossierIndex();}
     else if(dossiers[id]){
@@ -1229,10 +1241,21 @@ footer .teal{color:var(--teal)}
     db.innerHTML=html;
     dr.textContent='CORIE://AD-ASTRA/DOSSIER/'+routeName;
     dv.classList.add('open');dv.setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden';
     dv.scrollTop=0;
   }
+  function closeDossier(){
+    var target='#layer-'+(currentLayer||1);
+    if(window.history&&window.history.replaceState)window.history.replaceState(null,'',target);
+    else window.location.hash=target;
+    route();
+  }
   window.addEventListener('hashchange',route);
-  document.getElementById('dossier-close').addEventListener('click',function(){window.location.hash='#layer-'+currentLayer;});
+  document.getElementById('dossier-close').addEventListener('click',closeDossier);
+  var dback=document.querySelector('.dossier-back');
+  if(dback)dback.addEventListener('click',closeDossier);
+  dv.addEventListener('click',function(e){if(e.target===dv)closeDossier();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&dv.classList.contains('open'))closeDossier();});
   document.getElementById('dossier-copy').addEventListener('click',function(){
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(window.location.href);
     this.textContent='已复制 // COPIED';
