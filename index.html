@@ -929,6 +929,19 @@ footer .teal{color:var(--teal)}
   </footer>
 
 </div>
+<div class="hud-readout" id="hud-readout">CORIE 2251 // T+00:00:00 // XY 0000,0000</div>
+<div id="dossier-view" aria-hidden="true">
+  <div class="dossier-shell">
+    <div class="dossier-bar">
+      <span id="dossier-route">CORIE://AD-ASTRA/DOSSIER/</span>
+      <span class="sp"></span>
+      <a href="#dossier/index">总索引 // INDEX</a>
+      <button id="dossier-copy" type="button">复制直达链接</button>
+      <button id="dossier-close" type="button">返回 // BACK ×</button>
+    </div>
+    <div class="dossier-body" id="dossier-body"></div>
+  </div>
+</div>
 <script>
 (function(){
   var btn=document.getElementById('decrypt-btn');
@@ -1228,18 +1241,5 @@ footer .teal{color:var(--teal)}
   route();
 })();
 </script>
-<div class="hud-readout" id="hud-readout">CORIE 2251 // T+00:00:00 // XY 0000,0000</div>
-<div id="dossier-view" aria-hidden="true">
-  <div class="dossier-shell">
-    <div class="dossier-bar">
-      <span id="dossier-route">CORIE://AD-ASTRA/DOSSIER/</span>
-      <span class="sp"></span>
-      <a href="#dossier/index">总索引 // INDEX</a>
-      <button id="dossier-copy" type="button">复制直达链接</button>
-      <button id="dossier-close" type="button">返回 // BACK ×</button>
-    </div>
-    <div class="dossier-body" id="dossier-body"></div>
-  </div>
-</div>
 </body>
 </html>
